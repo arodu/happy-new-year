@@ -13,6 +13,12 @@ export const TRANSLATIONS = {
     celebrationTitle: 'Happy New Year!',
     celebrationWish: 'Health, peace, and prosperity',
     autoTz: 'Auto',
+    settings: 'Settings',
+    closeModal: 'Close',
+    lblLang: 'Language',
+    lblTz: 'Timezone',
+    lblTheme: 'Theme',
+    lblQuality: 'Fireworks Quality',
     share: 'Share',
     shareCopied: 'Link copied!',
     shareTitle: 'New Year Countdown',
@@ -28,9 +34,9 @@ export const TRANSLATIONS = {
     themeEmerald: 'Emerald Gala',
     themeCrimson: 'Velvet Crimson',
     themeAurora: 'Arctic Aurora',
-    qualityLow: 'Quality: Low',
-    qualityMedium: 'Quality: Med',
-    qualityHigh: 'Quality: High'
+    qualityLow: 'Low (TV)',
+    qualityMedium: 'Medium',
+    qualityHigh: 'High'
   },
   es: {
     name: 'Español',
@@ -46,6 +52,12 @@ export const TRANSLATIONS = {
     celebrationTitle: '¡Feliz Año Nuevo!',
     celebrationWish: 'Salud, paz y prosperidad',
     autoTz: 'Automática',
+    settings: 'Configurar',
+    closeModal: 'Cerrar',
+    lblLang: 'Idioma',
+    lblTz: 'Zona horaria',
+    lblTheme: 'Tema',
+    lblQuality: 'Calidad de fuegos',
     share: 'Compartir',
     shareCopied: '¡Enlace copiado!',
     shareTitle: 'Cuenta Regresiva de Año Nuevo',
@@ -61,9 +73,9 @@ export const TRANSLATIONS = {
     themeEmerald: 'Gala Esmeralda',
     themeCrimson: 'Carmesí Terciopelo',
     themeAurora: 'Aurora Ártica',
-    qualityLow: 'Calidad: Baja',
-    qualityMedium: 'Calidad: Media',
-    qualityHigh: 'Calidad: Alta'
+    qualityLow: 'Baja (TV)',
+    qualityMedium: 'Media',
+    qualityHigh: 'Alta'
   },
   pt: {
     name: 'Português',
@@ -79,6 +91,12 @@ export const TRANSLATIONS = {
     celebrationTitle: 'Feliz Ano Novo!',
     celebrationWish: 'Saúde, paz e prosperidade',
     autoTz: 'Automático',
+    settings: 'Configurar',
+    closeModal: 'Fechar',
+    lblLang: 'Idioma',
+    lblTz: 'Fuso horário',
+    lblTheme: 'Tema',
+    lblQuality: 'Qualidade dos fogos',
     share: 'Compartilhar',
     shareCopied: 'Link copiado!',
     shareTitle: 'Contagem Regressiva de Ano Novo',
@@ -94,9 +112,9 @@ export const TRANSLATIONS = {
     themeEmerald: 'Gala Esmeralda',
     themeCrimson: 'Carmesim Veludo',
     themeAurora: 'Aurora Ártica',
-    qualityLow: 'Qualidade: Baixa',
-    qualityMedium: 'Qualidade: Média',
-    qualityHigh: 'Qualidade: Alta'
+    qualityLow: 'Baixa (TV)',
+    qualityMedium: 'Média',
+    qualityHigh: 'Alta'
   },
   fr: {
     name: 'Français',
@@ -112,6 +130,12 @@ export const TRANSLATIONS = {
     celebrationTitle: 'Bonne Année !',
     celebrationWish: 'Santé, paix et prospérité',
     autoTz: 'Auto',
+    settings: 'Réglages',
+    closeModal: 'Fermer',
+    lblLang: 'Langue',
+    lblTz: 'Fuseau horaire',
+    lblTheme: 'Thème',
+    lblQuality: 'Qualité des feux',
     share: 'Partager',
     shareCopied: 'Lien copié !',
     shareTitle: 'Compte à rebours du Nouvel An',
@@ -127,9 +151,9 @@ export const TRANSLATIONS = {
     themeEmerald: 'Gala Émeraude',
     themeCrimson: 'Cramoisi Velours',
     themeAurora: 'Aurore Arctique',
-    qualityLow: 'Qualité : Basse',
-    qualityMedium: 'Qualité : Moyenne',
-    qualityHigh: 'Qualité : Haute'
+    qualityLow: 'Basse (TV)',
+    qualityMedium: 'Moyenne',
+    qualityHigh: 'Haute'
   },
   it: {
     name: 'Italiano',
@@ -145,6 +169,12 @@ export const TRANSLATIONS = {
     celebrationTitle: 'Buon Anno!',
     celebrationWish: 'Salute, pace e prosperità',
     autoTz: 'Automatico',
+    settings: 'Impostazioni',
+    closeModal: 'Chiudi',
+    lblLang: 'Lingua',
+    lblTz: 'Fuso orario',
+    lblTheme: 'Tema',
+    lblQuality: 'Qualità fuochi',
     share: 'Condividi',
     shareCopied: 'Link copiato!',
     shareTitle: 'Conto alla rovescia di Capodanno',
@@ -160,9 +190,9 @@ export const TRANSLATIONS = {
     themeEmerald: 'Gala Smeraldo',
     themeCrimson: 'Cremisi Velluto',
     themeAurora: 'Aurora Artica',
-    qualityLow: 'Qualità: Bassa',
-    qualityMedium: 'Qualità: Media',
-    qualityHigh: 'Qualità: Alta'
+    qualityLow: 'Bassa (TV)',
+    qualityMedium: 'Media',
+    qualityHigh: 'Alta'
   },
   de: {
     name: 'Deutsch',
@@ -178,6 +208,12 @@ export const TRANSLATIONS = {
     celebrationTitle: 'Frohes neues Jahr!',
     celebrationWish: 'Gesundheit, Frieden und Wohlstand',
     autoTz: 'Automatisch',
+    settings: 'Einstellungen',
+    closeModal: 'Schließen',
+    lblLang: 'Sprache',
+    lblTz: 'Zeitzone',
+    lblTheme: 'Design',
+    lblQuality: 'Feuerwerk-Qualität',
     share: 'Teilen',
     shareCopied: 'Link kopiert!',
     shareTitle: 'Silvester-Countdown',
@@ -193,9 +229,9 @@ export const TRANSLATIONS = {
     themeEmerald: 'Smaragd Gala',
     themeCrimson: 'Samt-Karmin',
     themeAurora: 'Arktische Aurora',
-    qualityLow: 'Qualität: Niedrig',
-    qualityMedium: 'Qualität: Mittel',
-    qualityHigh: 'Qualität: Hoch'
+    qualityLow: 'Niedrig (TV)',
+    qualityMedium: 'Mittel',
+    qualityHigh: 'Hoch'
   }
 };
 

@@ -310,13 +310,12 @@ body[data-theme="venezuela"] .divider {
   color: rgba(246, 243, 235, 0.9);
 }
 
-/* Controls (lightweight, no backdrop-filter for Smart TV performance) */
+/* Minimal 2-button floating controls (no backdrop-filter for TV performance) */
 .controls {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
+  gap: 12px;
   padding: 8px 14px;
   border-radius: 999px;
   background: rgba(8, 12, 26, 0.88);
@@ -334,27 +333,145 @@ body.kiosk-mode .controls {
   display: none !important;
 }
 
-.controls button,
-.controls select {
+.controls button {
   background: rgba(15, 22, 42, 0.92);
   border: 1px solid var(--accent-dim);
   color: var(--ivory);
   font-family: 'Inter', sans-serif;
-  font-size: clamp(0.72rem, 0.85vw, 0.92rem);
-  letter-spacing: 0.05em;
-  padding: 7px 12px;
+  font-size: clamp(0.8rem, 0.95vw, 1rem);
+  letter-spacing: 0.06em;
+  padding: 9px 18px;
   border-radius: 999px;
   cursor: pointer;
   outline: none;
 }
 
 .controls button:hover,
-.controls select:hover {
+.controls button.active {
+  background: var(--accent-bg);
   border-color: var(--accent);
   color: var(--accent-bright);
 }
 
-.controls button.active {
+/* Settings Modal (instant apply, no save button) */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(2, 4, 10, 0.72);
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-card {
+  width: min(460px, 100%);
+  border-radius: 20px;
+  background: rgba(10, 16, 33, 0.97);
+  border: 1px solid var(--accent-dim);
+  padding: 22px 24px;
+  color: var(--ivory);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(246, 243, 235, 0.12);
+}
+
+.modal-title {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.12em;
+  color: var(--accent-bright);
+}
+
+.modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--accent-dim);
+  background: rgba(15, 22, 42, 0.92);
+  color: var(--ivory);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  border-color: var(--accent);
+  color: var(--accent-bright);
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+.field-row label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+}
+
+.field-row select {
+  width: 100%;
+  background: rgba(15, 22, 42, 0.95);
+  border: 1px solid var(--accent-dim);
+  color: var(--ivory);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  padding: 10px 14px;
+  border-radius: 12px;
+  outline: none;
+  cursor: pointer;
+}
+
+.field-row select:hover,
+.field-row select:focus {
+  border-color: var(--accent);
+}
+
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.action-grid button {
+  background: rgba(15, 22, 42, 0.95);
+  border: 1px solid var(--accent-dim);
+  color: var(--ivory);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+  padding: 11px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  outline: none;
+}
+
+.action-grid button:hover,
+.action-grid button.active {
   background: var(--accent-bg);
   border-color: var(--accent);
   color: var(--accent-bright);

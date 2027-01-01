@@ -1,7 +1,7 @@
 {
   "name": "New Year Countdown · TV",
   "short_name": "New Year TV",
-  "description": "Perpetual, TV-optimized New Year countdown with timezone, i18n, 6 themes, quality presets, shareable URL config, and offline PWA support.",
+  "description": "Perpetual, TV-optimized New Year countdown with 2-button auto-hiding controls, instant-apply settings modal, 6 themes, shareable URL config, and offline PWA support.",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",

@@ -51,17 +51,48 @@
     </section>
 
     <footer class="controls" id="controlsBar">
-      <select id="langSelect" aria-label="Language"></select>
-      <select id="tzSelect" aria-label="Timezone"></select>
-      <select id="themeSelect" aria-label="Theme"></select>
-      <select id="qualitySelect" aria-label="Fireworks Quality"></select>
-      <button type="button" id="btnFormat">12H</button>
+      <button type="button" id="btnSettings" aria-haspopup="dialog" aria-controls="settingsModal">Settings</button>
       <button type="button" id="btnShare" title="Share link">Share</button>
-      <button type="button" id="btnDemo" title="Shortcut: T">Demo 10s</button>
-      <button type="button" id="btnSound" title="Shortcut: S">Sound: On</button>
-      <button type="button" id="btnFullscreen" title="Shortcut: F / Space">Fullscreen</button>
     </footer>
   </main>
+
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">Settings</h2>
+        <button type="button" class="modal-close" id="btnCloseModal" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="field-row">
+          <label for="langSelect" id="lblLang">Language</label>
+          <select id="langSelect"></select>
+        </div>
+
+        <div class="field-row">
+          <label for="tzSelect" id="lblTz">Timezone</label>
+          <select id="tzSelect"></select>
+        </div>
+
+        <div class="field-row">
+          <label for="themeSelect" id="lblTheme">Theme</label>
+          <select id="themeSelect"></select>
+        </div>
+
+        <div class="field-row">
+          <label for="qualitySelect" id="lblQuality">Fireworks</label>
+          <select id="qualitySelect"></select>
+        </div>
+
+        <div class="action-grid">
+          <button type="button" id="btnFormat">12H</button>
+          <button type="button" id="btnSound" title="Shortcut: S">Sound: On</button>
+          <button type="button" id="btnDemo" title="Shortcut: T">Demo 10s</button>
+          <button type="button" id="btnFullscreen" title="Shortcut: F / Space">Fullscreen</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <div class="final-countdown" id="finalOverlay">
     <div class="final-number" id="finalNumber">10</div>

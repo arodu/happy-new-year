@@ -39,6 +39,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const tzSelectEl = document.getElementById('tzSelect');
     const themeSelectEl = document.getElementById('themeSelect');
     const qualitySelectEl = document.getElementById('qualitySelect');
+    const lblLangEl = document.getElementById('lblLang');
+    const lblTzEl = document.getElementById('lblTz');
+    const lblThemeEl = document.getElementById('lblTheme');
+    const lblQualityEl = document.getElementById('lblQuality');
+    const modalTitleEl = document.getElementById('modalTitle');
+    const settingsModal = document.getElementById('settingsModal');
+    const btnSettings = document.getElementById('btnSettings');
+    const btnCloseModal = document.getElementById('btnCloseModal');
     const btnFormat = document.getElementById('btnFormat');
     const btnShare = document.getElementById('btnShare');
     const liveClockEl = document.getElementById('liveClock');
@@ -114,6 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let lastFinalSecond = null;
     let hideControlsTimer = null;
     let shareResetTimer = null;
+    let isModalOpen = false;
 
     let clockFormatter, dateFormatter, partsFormatter;
 
@@ -253,6 +262,13 @@ document.addEventListener('DOMContentLoaded', () => {
       celSubEl.textContent = t.celebrationSub;
       celTitleEl.textContent = t.celebrationTitle;
       celWishEl.textContent = t.celebrationWish;
+      btnSettings.textContent = t.settings;
+      modalTitleEl.textContent = t.settings;
+      btnCloseModal.setAttribute('aria-label', t.closeModal);
+      lblLangEl.textContent = t.lblLang;
+      lblTzEl.textContent = t.lblTz;
+      lblThemeEl.textContent = t.lblTheme;
+      lblQualityEl.textContent = t.lblQuality;
       btnFormat.textContent = use12Hour ? '12H' : '24H';
       btnShare.textContent = t.share;
       btnShare.title = t.share;
@@ -339,6 +355,21 @@ document.addEventListener('DOMContentLoaded', () => {
       } catch {
         window.prompt(t.share, shareUrl);
       }
+    }
+
+    function openModal() {
+      isModalOpen = true;
+      clearTimeout(hideControlsTimer);
+      controlsBar.classList.add('hidden');
+      settingsModal.hidden = false;
+      btnSettings.classList.add('active');
+    }
+
+    function closeModal() {
+      isModalOpen = false;
+      settingsModal.hidden = true;
+      btnSettings.classList.remove('active');
+      showControls();
     }
 
     function enterCelebration(yearToShow) {
@@ -466,11 +497,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Events
     function showControls() {
-      if (isKiosk) return;
+      if (isKiosk || isModalOpen) return;
       controlsBar.classList.remove('hidden');
       clearTimeout(hideControlsTimer);
       hideControlsTimer = setTimeout(() => {
-        controlsBar.classList.add('hidden');
+        if (!isModalOpen) controlsBar.classList.add('hidden');
       }, 3500);
     }
 
@@ -489,12 +520,17 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
+    btnSettings.addEventListener('click', openModal);
+    btnCloseModal.addEventListener('click', closeModal);
+    settingsModal.addEventListener('click', (e) => {
+      if (e.target === settingsModal) closeModal();
+    });
+
     langSelectEl.addEventListener('change', (e) => {
       currentLang = e.target.value;
       localStorage.setItem(LANG_STORAGE_KEY, currentLang);
       applyTranslations();
       updateClockAndCountdown();
-      showControls();
     });
 
     tzSelectEl.addEventListener('change', (e) => {
@@ -503,19 +539,16 @@ document.addEventListener('DOMContentLoaded', () => {
       buildFormatters(currentTz);
       if (!isDemoActive) exitCelebration();
       updateClockAndCountdown();
-      showControls();
     });
 
     themeSelectEl.addEventListener('change', (e) => {
       localStorage.setItem(THEME_STORAGE_KEY, e.target.value);
       applyTheme(e.target.value);
-      showControls();
     });
 
     qualitySelectEl.addEventListener('change', (e) => {
       localStorage.setItem(QUALITY_STORAGE_KEY, e.target.value);
       applyQuality(e.target.value);
-      showControls();
     });
 
     btnFormat.addEventListener('click', () => {
@@ -524,13 +557,12 @@ document.addEventListener('DOMContentLoaded', () => {
       btnFormat.textContent = use12Hour ? '12H' : '24H';
       buildFormatters(currentTz);
       updateClockAndCountdown();
-      showControls();
     });
 
     btnShare.addEventListener('click', () => { handleShare(); showControls(); });
-    btnDemo.addEventListener('click', () => { toggleDemo(); showControls(); });
-    btnSound.addEventListener('click', () => { toggleSound(); showControls(); });
-    btnFullscreen.addEventListener('click', () => { toggleFullscreen(); showControls(); });
+    btnDemo.addEventListener('click', toggleDemo);
+    btnSound.addEventListener('click', toggleSound);
+    btnFullscreen.addEventListener('click', toggleFullscreen);
 
     if (!isKiosk) {
       window.addEventListener('mousemove', showControls, { passive: true });
@@ -539,6 +571,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.addEventListener('keydown', (e) => {
       if (isKiosk) return;
+      if (e.key === 'Escape' && isModalOpen) {
+        closeModal();
+        return;
+      }
+      if (isModalOpen) return;
       if (e.key === 'f' || e.key === 'F' || e.code === 'Space') {
         e.preventDefault();
         toggleFullscreen();

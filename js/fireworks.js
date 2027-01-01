@@ -310,11 +310,9 @@ export class FireworksEngine {
     const ctx = this.fxCtx;
     const profile = this.getProfile();
 
-    // Silky trails using translucent source-over fillRect (much faster than destination-out on TVs)
     ctx.fillStyle = this.getTrailFillStyle();
     ctx.fillRect(0, 0, this.width, this.height);
 
-    // Update & draw rockets
     ctx.lineWidth = 2.2;
     ctx.strokeStyle = '#f8e3b4';
     for (let i = this.rockets.length - 1; i >= 0; i--) {
@@ -336,7 +334,6 @@ export class FireworksEngine {
       }
     }
 
-    // Group velocity streaks by color (single stroke per color batch)
     const linesByColor = profile.drawLines ? new Map() : null;
 
     for (let i = this.particles.length - 1; i >= 0; i--) {
