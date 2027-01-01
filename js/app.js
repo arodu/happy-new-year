@@ -1,11 +1,12 @@
 import { TRANSLATIONS, detectBrowserLang } from './i18n.js';
 import { SoundEngine } from './audio.js';
-import { FireworksEngine } from './fireworks.js';
+import { FireworksEngine, VALID_QUALITIES } from './fireworks.js';
 
 const TZ_STORAGE_KEY = 'ny_countdown_timezone_v1';
 const LANG_STORAGE_KEY = 'ny_countdown_lang_v1';
 const FORMAT_STORAGE_KEY = 'ny_countdown_format_v1';
 const THEME_STORAGE_KEY = 'ny_countdown_theme_v1';
+const QUALITY_STORAGE_KEY = 'ny_countdown_quality_v1';
 const VALID_THEMES = ['gold', 'venezuela', 'neon', 'emerald', 'crimson', 'aurora'];
 
 function isValidTimeZone(tz) {
@@ -26,6 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const paramLang = params.get('lang');
     const paramFormat = params.get('format');
     const paramTheme = params.get('theme');
+    const paramQuality = params.get('quality');
     const isKiosk = params.get('kiosk') === '1' || params.get('kiosk') === 'true';
     const autoDemo = params.get('demo') === '1' || params.get('demo') === 'true';
 
@@ -36,6 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const langSelectEl = document.getElementById('langSelect');
     const tzSelectEl = document.getElementById('tzSelect');
     const themeSelectEl = document.getElementById('themeSelect');
+    const qualitySelectEl = document.getElementById('qualitySelect');
     const btnFormat = document.getElementById('btnFormat');
     const btnShare = document.getElementById('btnShare');
     const liveClockEl = document.getElementById('liveClock');
@@ -96,6 +99,13 @@ document.addEventListener('DOMContentLoaded', () => {
       : (savedTheme && VALID_THEMES.includes(savedTheme))
         ? savedTheme
         : 'gold';
+
+    const savedQuality = localStorage.getItem(QUALITY_STORAGE_KEY);
+    let currentQuality = (paramQuality && VALID_QUALITIES.includes(paramQuality))
+      ? paramQuality
+      : (savedQuality && VALID_QUALITIES.includes(savedQuality))
+        ? savedQuality
+        : 'medium';
 
     let isDemoActive = false;
     let demoEndMs = 0;
@@ -170,6 +180,22 @@ document.addEventListener('DOMContentLoaded', () => {
       themeSelectEl.value = currentTheme;
     }
 
+    function populateQualitySelect() {
+      const t = TRANSLATIONS[currentLang];
+      qualitySelectEl.innerHTML = '';
+      [
+        { id: 'low', label: t.qualityLow },
+        { id: 'medium', label: t.qualityMedium },
+        { id: 'high', label: t.qualityHigh }
+      ].forEach((q) => {
+        const opt = document.createElement('option');
+        opt.value = q.id;
+        opt.textContent = q.label;
+        qualitySelectEl.appendChild(opt);
+      });
+      qualitySelectEl.value = currentQuality;
+    }
+
     function buildFormatters(tz) {
       const locale = TRANSLATIONS[currentLang].locale;
       clockFormatter = new Intl.DateTimeFormat(locale, {
@@ -209,6 +235,12 @@ document.addEventListener('DOMContentLoaded', () => {
       fireworks.setTheme(currentTheme);
     }
 
+    function applyQuality(quality) {
+      currentQuality = VALID_QUALITIES.includes(quality) ? quality : 'medium';
+      fireworks.setQuality(currentQuality);
+      qualitySelectEl.value = currentQuality;
+    }
+
     function applyTranslations() {
       const t = TRANSLATIONS[currentLang];
       document.documentElement.lang = currentLang;
@@ -232,6 +264,7 @@ document.addEventListener('DOMContentLoaded', () => {
       btnFullscreen.title = `${t.shortcutPrefix}: F / Space`;
       populateTimezoneSelect();
       populateThemeSelect();
+      populateQualitySelect();
       buildFormatters(currentTz);
     }
 
@@ -258,6 +291,7 @@ document.addEventListener('DOMContentLoaded', () => {
       url.searchParams.set('tz', currentTz);
       url.searchParams.set('theme', currentTheme);
       url.searchParams.set('format', use12Hour ? '12' : '24');
+      url.searchParams.set('quality', currentQuality);
       return url.toString();
     }
 
@@ -478,6 +512,12 @@ document.addEventListener('DOMContentLoaded', () => {
       showControls();
     });
 
+    qualitySelectEl.addEventListener('change', (e) => {
+      localStorage.setItem(QUALITY_STORAGE_KEY, e.target.value);
+      applyQuality(e.target.value);
+      showControls();
+    });
+
     btnFormat.addEventListener('click', () => {
       use12Hour = !use12Hour;
       localStorage.setItem(FORMAT_STORAGE_KEY, use12Hour ? '12' : '24');
@@ -519,6 +559,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     applyTheme(currentTheme);
     applyTranslations();
+    applyQuality(currentQuality);
     updateClockAndCountdown();
     setInterval(updateClockAndCountdown, 250);
     if (autoDemo) toggleDemo();

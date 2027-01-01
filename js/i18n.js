@@ -27,7 +27,10 @@ export const TRANSLATIONS = {
     themeNeon: 'Subtle Neon',
     themeEmerald: 'Emerald Gala',
     themeCrimson: 'Velvet Crimson',
-    themeAurora: 'Arctic Aurora'
+    themeAurora: 'Arctic Aurora',
+    qualityLow: 'Quality: Low',
+    qualityMedium: 'Quality: Med',
+    qualityHigh: 'Quality: High'
   },
   es: {
     name: 'Español',
@@ -57,7 +60,10 @@ export const TRANSLATIONS = {
     themeNeon: 'Neón Sobrio',
     themeEmerald: 'Gala Esmeralda',
     themeCrimson: 'Carmesí Terciopelo',
-    themeAurora: 'Aurora Ártica'
+    themeAurora: 'Aurora Ártica',
+    qualityLow: 'Calidad: Baja',
+    qualityMedium: 'Calidad: Media',
+    qualityHigh: 'Calidad: Alta'
   },
   pt: {
     name: 'Português',
@@ -87,7 +93,10 @@ export const TRANSLATIONS = {
     themeNeon: 'Neon Suave',
     themeEmerald: 'Gala Esmeralda',
     themeCrimson: 'Carmesim Veludo',
-    themeAurora: 'Aurora Ártica'
+    themeAurora: 'Aurora Ártica',
+    qualityLow: 'Qualidade: Baixa',
+    qualityMedium: 'Qualidade: Média',
+    qualityHigh: 'Qualidade: Alta'
   },
   fr: {
     name: 'Français',
@@ -117,7 +126,10 @@ export const TRANSLATIONS = {
     themeNeon: 'Néon Sobre',
     themeEmerald: 'Gala Émeraude',
     themeCrimson: 'Cramoisi Velours',
-    themeAurora: 'Aurore Arctique'
+    themeAurora: 'Aurore Arctique',
+    qualityLow: 'Qualité : Basse',
+    qualityMedium: 'Qualité : Moyenne',
+    qualityHigh: 'Qualité : Haute'
   },
   it: {
     name: 'Italiano',
@@ -147,7 +159,10 @@ export const TRANSLATIONS = {
     themeNeon: 'Neon Sobrio',
     themeEmerald: 'Gala Smeraldo',
     themeCrimson: 'Cremisi Velluto',
-    themeAurora: 'Aurora Artica'
+    themeAurora: 'Aurora Artica',
+    qualityLow: 'Qualità: Bassa',
+    qualityMedium: 'Qualità: Media',
+    qualityHigh: 'Qualità: Alta'
   },
   de: {
     name: 'Deutsch',
@@ -177,7 +192,10 @@ export const TRANSLATIONS = {
     themeNeon: 'Dezentes Neon',
     themeEmerald: 'Smaragd Gala',
     themeCrimson: 'Samt-Karmin',
-    themeAurora: 'Arktische Aurora'
+    themeAurora: 'Arktische Aurora',
+    qualityLow: 'Qualität: Niedrig',
+    qualityMedium: 'Qualität: Mittel',
+    qualityHigh: 'Qualität: Hoch'
   }
 };
 

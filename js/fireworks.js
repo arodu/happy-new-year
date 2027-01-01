@@ -1,6 +1,3 @@
-const MAX_PARTICLES = 150;
-const MAX_ROCKETS = 2;
-
 const THEME_FIREWORKS = {
   gold: [
     ['#f5c542', '#fff1b8'],
@@ -40,6 +37,41 @@ const THEME_FIREWORKS = {
   ]
 };
 
+const QUALITY_PROFILES = {
+  low: {
+    maxRockets: 2,
+    maxParticles: 95,
+    burstCount: 38,
+    launchIntervalMs: 1450,
+    dprCap: 1,
+    drawLines: false,
+    secondarySparks: false,
+    trailFadeAlpha: 0.28
+  },
+  medium: {
+    maxRockets: 3,
+    maxParticles: 185,
+    burstCount: 58,
+    launchIntervalMs: 1050,
+    dprCap: 1,
+    drawLines: true,
+    secondarySparks: false,
+    trailFadeAlpha: 0.22
+  },
+  high: {
+    maxRockets: 4,
+    maxParticles: 320,
+    burstCount: 84,
+    launchIntervalMs: 820,
+    dprCap: 1.5,
+    drawLines: true,
+    secondarySparks: true,
+    trailFadeAlpha: 0.18
+  }
+};
+
+export const VALID_QUALITIES = ['low', 'medium', 'high'];
+
 export class FireworksEngine {
   constructor(starsCanvas, fxCanvas, onExplode) {
     this.starsCanvas = starsCanvas;
@@ -50,10 +82,13 @@ export class FireworksEngine {
 
     this.width = window.innerWidth;
     this.height = window.innerHeight;
+    this.dpr = 1;
     this.stars = [];
     this.rockets = [];
     this.particles = [];
+    this.spriteCache = new Map();
     this.theme = 'gold';
+    this.quality = 'medium';
     this.running = false;
     this.timer = null;
     this.rafId = null;
@@ -64,29 +99,75 @@ export class FireworksEngine {
     this.resize();
   }
 
+  getProfile() {
+    return QUALITY_PROFILES[this.quality] || QUALITY_PROFILES.medium;
+  }
+
   setTheme(theme) {
-    this.theme = theme;
+    this.theme = THEME_FIREWORKS[theme] ? theme : 'gold';
     this.drawStarsStatic();
   }
 
+  setQuality(quality) {
+    this.quality = VALID_QUALITIES.includes(quality) ? quality : 'medium';
+    this.resize();
+    if (this.running) {
+      if (this.timer) clearInterval(this.timer);
+      const profile = this.getProfile();
+      this.timer = setInterval(() => {
+        if (this.running) this.launchRocket();
+      }, profile.launchIntervalMs);
+    }
+  }
+
+  getGlowSprite(color) {
+    let sprite = this.spriteCache.get(color);
+    if (sprite) return sprite;
+
+    const size = 24;
+    const half = size / 2;
+    const off = document.createElement('canvas');
+    off.width = size;
+    off.height = size;
+    const octx = off.getContext('2d');
+
+    const grad = octx.createRadialGradient(half, half, 0, half, half, half);
+    grad.addColorStop(0, '#ffffff');
+    grad.addColorStop(0.28, color);
+    grad.addColorStop(0.65, color + '55');
+    grad.addColorStop(1, color + '00');
+
+    octx.fillStyle = grad;
+    octx.fillRect(0, 0, size, size);
+
+    this.spriteCache.set(color, off);
+    return off;
+  }
+
   resize() {
+    const profile = this.getProfile();
+    this.dpr = Math.min(window.devicePixelRatio || 1, profile.dprCap);
     this.width = window.innerWidth;
     this.height = window.innerHeight;
-    // Fixed DPR = 1 for smooth Smart TV performance
-    this.starsCanvas.width = this.width;
-    this.starsCanvas.height = this.height;
-    this.fxCanvas.width = this.width;
-    this.fxCanvas.height = this.height;
+
+    this.starsCanvas.width = Math.floor(this.width * this.dpr);
+    this.starsCanvas.height = Math.floor(this.height * this.dpr);
+    this.starsCtx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+
+    this.fxCanvas.width = Math.floor(this.width * this.dpr);
+    this.fxCanvas.height = Math.floor(this.height * this.dpr);
+    this.fxCtx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+
     this.initStars();
     this.drawStarsStatic();
   }
 
   initStars() {
-    const count = Math.min(70, Math.max(35, Math.floor((this.width * this.height) / 28000)));
+    const count = Math.min(85, Math.max(40, Math.floor((this.width * this.height) / 24000)));
     this.stars = Array.from({ length: count }, () => ({
       x: Math.random() * this.width,
       y: Math.random() * this.height,
-      s: Math.random() > 0.7 ? 2 : 1.2,
+      s: Math.random() > 0.72 ? 2.1 : 1.2,
       a: (Math.random() * 0.55 + 0.25).toFixed(2)
     }));
   }
@@ -104,39 +185,92 @@ export class FireworksEngine {
     this.starsCtx.globalAlpha = 1;
   }
 
+  getTrailFillStyle() {
+    const profile = this.getProfile();
+    const bgDeep = getComputedStyle(document.body).getPropertyValue('--bg-deep').trim() || '#04060d';
+    const r = parseInt(bgDeep.slice(1, 3), 16) || 4;
+    const g = parseInt(bgDeep.slice(3, 5), 16) || 6;
+    const b = parseInt(bgDeep.slice(5, 7), 16) || 13;
+    return `rgba(${r}, ${g}, ${b}, ${profile.trailFadeAlpha})`;
+  }
+
   launchRocket() {
-    if (this.rockets.length >= MAX_ROCKETS) return;
-    const x = this.width * (0.18 + Math.random() * 0.64);
-    const targetY = this.height * (0.16 + Math.random() * 0.28);
+    const profile = this.getProfile();
+    if (this.rockets.length >= profile.maxRockets) return;
+
+    const x = this.width * (0.14 + Math.random() * 0.72);
+    const targetY = this.height * (0.14 + Math.random() * 0.28);
     const palettes = THEME_FIREWORKS[this.theme] || THEME_FIREWORKS.gold;
     const palette = palettes[Math.floor(Math.random() * palettes.length)];
+    const styles = ['chrysanthemum', 'willow', 'doubleRing', 'palm'];
+    const style = styles[Math.floor(Math.random() * styles.length)];
+
     this.rockets.push({
       x,
       y: this.height + 6,
-      vx: (Math.random() - 0.5) * 1.4,
-      vy: -Math.sqrt(2 * 0.24 * (this.height - targetY)),
+      prevX: x,
+      prevY: this.height + 6,
+      vx: (Math.random() - 0.5) * 1.6,
+      vy: -Math.sqrt(2 * 0.23 * (this.height - targetY)),
       targetY,
-      palette
+      palette,
+      style
     });
   }
 
   explodeRocket(r) {
-    const room = MAX_PARTICLES - this.particles.length;
+    const profile = this.getProfile();
+    const room = profile.maxParticles - this.particles.length;
     if (room <= 0) return;
-    const count = Math.min(48, room);
-    for (let i = 0; i < count; i++) {
-      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
-      const speed = 2.4 + Math.random() * 4.4;
+
+    const baseCount = Math.min(profile.burstCount, room);
+    const scale = Math.max(0.9, Math.min(1.35, this.width / 1280));
+
+    for (let i = 0; i < baseCount; i++) {
+      const angle = (Math.PI * 2 * i) / baseCount + (Math.random() - 0.5) * 0.1;
+      let speed;
+      let color = r.palette[i % r.palette.length];
+      let gravity = 0.068;
+      let drag = 0.966;
+      let decay = 0.011 + Math.random() * 0.008;
+      let size = (12 + Math.random() * 6) * scale;
+
+      if (r.style === 'doubleRing') {
+        const inner = i % 2 === 0;
+        speed = (inner ? 2.6 : 5.1) * scale;
+        color = inner ? r.palette[0] : r.palette[r.palette.length - 1];
+      } else if (r.style === 'willow') {
+        speed = (1.6 + Math.random() * 4.4) * scale;
+        gravity = 0.095;
+        drag = 0.955;
+        decay = 0.007 + Math.random() * 0.005;
+        color = r.palette[0];
+      } else if (r.style === 'palm') {
+        speed = (2.4 + Math.random() * 4.8) * scale;
+        gravity = 0.082;
+        size = (15 + Math.random() * 7) * scale;
+      } else {
+        speed = (1.8 + Math.random() * 5.1) * scale;
+      }
+
       this.particles.push({
         x: r.x,
         y: r.y,
+        prevX: r.x,
+        prevY: r.y,
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
-        color: r.palette[i % r.palette.length],
+        color,
+        sprite: this.getGlowSprite(color),
         alpha: 1,
-        size: 3.2 + Math.random() * 2.2
+        gravity,
+        drag,
+        decay,
+        size,
+        flicker: profile.secondarySparks && Math.random() > 0.65
       });
     }
+
     if (typeof this.onExplode === 'function') this.onExplode();
   }
 
@@ -144,9 +278,10 @@ export class FireworksEngine {
     if (this.running) return;
     this.running = true;
     this.launchRocket();
+    const profile = this.getProfile();
     this.timer = setInterval(() => {
       if (this.running) this.launchRocket();
-    }, 1250);
+    }, profile.launchIntervalMs);
     if (!this.rafId) this.loop();
   }
 
@@ -173,16 +308,27 @@ export class FireworksEngine {
     }
 
     const ctx = this.fxCtx;
-    ctx.clearRect(0, 0, this.width, this.height);
+    const profile = this.getProfile();
 
+    // Silky trails using translucent source-over fillRect (much faster than destination-out on TVs)
+    ctx.fillStyle = this.getTrailFillStyle();
+    ctx.fillRect(0, 0, this.width, this.height);
+
+    // Update & draw rockets
+    ctx.lineWidth = 2.2;
+    ctx.strokeStyle = '#f8e3b4';
     for (let i = this.rockets.length - 1; i >= 0; i--) {
       const r = this.rockets[i];
+      r.prevX = r.x;
+      r.prevY = r.y;
       r.x += r.vx;
       r.y += r.vy;
-      r.vy += 0.24;
+      r.vy += 0.23;
 
-      ctx.fillStyle = '#f8e3b4';
-      ctx.fillRect(r.x - 2, r.y - 2, 4, 8);
+      ctx.beginPath();
+      ctx.moveTo(r.prevX, r.prevY);
+      ctx.lineTo(r.x, r.y);
+      ctx.stroke();
 
       if (r.vy >= 0 || r.y <= r.targetY) {
         this.explodeRocket(r);
@@ -190,23 +336,54 @@ export class FireworksEngine {
       }
     }
 
+    // Group velocity streaks by color (single stroke per color batch)
+    const linesByColor = profile.drawLines ? new Map() : null;
+
     for (let i = this.particles.length - 1; i >= 0; i--) {
       const p = this.particles[i];
-      p.vx *= 0.965;
-      p.vy *= 0.965;
-      p.vy += 0.08;
+      p.prevX = p.x;
+      p.prevY = p.y;
+      p.vx *= p.drag;
+      p.vy *= p.drag;
+      p.vy += p.gravity;
       p.x += p.vx;
       p.y += p.vy;
-      p.alpha -= 0.018;
+      p.alpha -= p.decay;
 
-      if (p.alpha <= 0.04) {
+      if (p.alpha <= 0.03) {
         this.particles.splice(i, 1);
         continue;
       }
 
-      ctx.globalAlpha = p.alpha;
-      ctx.fillStyle = p.color;
-      ctx.fillRect(p.x, p.y, p.size, p.size);
+      const drawAlpha = p.flicker ? p.alpha * (0.55 + Math.random() * 0.45) : p.alpha;
+
+      if (linesByColor) {
+        let bucket = linesByColor.get(p.color);
+        if (!bucket) {
+          bucket = [];
+          linesByColor.set(p.color, bucket);
+        }
+        bucket.push(p);
+      }
+
+      const half = p.size / 2;
+      ctx.globalAlpha = drawAlpha;
+      ctx.drawImage(p.sprite, p.x - half, p.y - half, p.size, p.size);
+    }
+
+    if (linesByColor) {
+      ctx.lineWidth = 1.6;
+      linesByColor.forEach((group, color) => {
+        ctx.strokeStyle = color;
+        ctx.globalAlpha = 0.55;
+        ctx.beginPath();
+        for (let i = 0; i < group.length; i++) {
+          const p = group[i];
+          ctx.moveTo(p.prevX, p.prevY);
+          ctx.lineTo(p.x, p.y);
+        }
+        ctx.stroke();
+      });
     }
 
     ctx.globalAlpha = 1;

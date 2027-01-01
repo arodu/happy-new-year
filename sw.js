@@ -1,4 +1,4 @@
-const CACHE_NAME = 'new-year-tv-v4';
+const CACHE_NAME = 'new-year-tv-v5';
 const ASSETS = [
   './',
   './index.html',

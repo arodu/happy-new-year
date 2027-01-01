@@ -9,6 +9,7 @@
   --ivory: #f6f3eb;
   --muted: rgba(246, 243, 235, 0.65);
   --star-color: #f8e3b4;
+  --trail-fade: rgba(4, 6, 13, 0.22);
 }
 
 body[data-theme="venezuela"] {
@@ -20,6 +21,7 @@ body[data-theme="venezuela"] {
   --accent-dim: rgba(244, 196, 48, 0.42);
   --accent-bg: rgba(244, 196, 48, 0.2);
   --star-color: #ffe27a;
+  --trail-fade: rgba(3, 7, 18, 0.22);
 }
 
 body[data-theme="neon"] {
@@ -31,6 +33,7 @@ body[data-theme="neon"] {
   --accent-dim: rgba(94, 234, 212, 0.38);
   --accent-bg: rgba(94, 234, 212, 0.18);
   --star-color: #a5f3fc;
+  --trail-fade: rgba(3, 4, 12, 0.22);
 }
 
 body[data-theme="emerald"] {
@@ -42,6 +45,7 @@ body[data-theme="emerald"] {
   --accent-dim: rgba(52, 211, 153, 0.38);
   --accent-bg: rgba(52, 211, 153, 0.18);
   --star-color: #a7f3d0;
+  --trail-fade: rgba(2, 11, 9, 0.22);
 }
 
 body[data-theme="crimson"] {
@@ -53,6 +57,7 @@ body[data-theme="crimson"] {
   --accent-dim: rgba(251, 113, 133, 0.38);
   --accent-bg: rgba(251, 113, 133, 0.18);
   --star-color: #fecdd3;
+  --trail-fade: rgba(13, 2, 6, 0.22);
 }
 
 body[data-theme="aurora"] {
@@ -64,6 +69,7 @@ body[data-theme="aurora"] {
   --accent-dim: rgba(56, 189, 248, 0.38);
   --accent-bg: rgba(56, 189, 248, 0.18);
   --star-color: #bae6fd;
+  --trail-fade: rgba(4, 7, 18, 0.22);
 }
 
 * {
