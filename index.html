@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#04060d" />
+  <title>New Year Countdown · TV</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body data-theme="gold">
+  <canvas id="starsCanvas"></canvas>
+  <canvas id="fxCanvas"></canvas>
+  <div class="vignette"></div>
+
+  <main class="stage">
+    <header class="top-bar">
+      <div class="location-label" id="tzLabel">Loading timezone...</div>
+      <div class="live-clock" id="liveClock">--:--:--</div>
+      <div class="live-date" id="liveDate">Loading date...</div>
+    </header>
+
+    <section class="center-content" id="countdownSection">
+      <div class="eyebrow" id="eyebrowText">Countdown</div>
+      <h1 class="title-main" id="targetTitle">New Year</h1>
+      <div class="divider"></div>
+      <div class="countdown-grid" aria-live="polite">
+        <div class="time-block">
+          <div class="time-value" id="cdDays">00</div>
+          <div class="time-label" id="lblDays">Days</div>
+        </div>
+        <div class="colon">:</div>
+        <div class="time-block">
+          <div class="time-value" id="cdHours">00</div>
+          <div class="time-label" id="lblHours">Hours</div>
+        </div>
+        <div class="colon">:</div>
+        <div class="time-block">
+          <div class="time-value" id="cdMinutes">00</div>
+          <div class="time-label" id="lblMinutes">Minutes</div>
+        </div>
+        <div class="colon">:</div>
+        <div class="time-block">
+          <div class="time-value" id="cdSeconds">00</div>
+          <div class="time-label" id="lblSeconds">Seconds</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="controls" id="controlsBar">
+      <select id="langSelect" aria-label="Language"></select>
+      <select id="tzSelect" aria-label="Timezone"></select>
+      <select id="themeSelect" aria-label="Theme"></select>
+      <button type="button" id="btnFormat">12H</button>
+      <button type="button" id="btnShare" title="Share link">Share</button>
+      <button type="button" id="btnDemo" title="Shortcut: T">Demo 10s</button>
+      <button type="button" id="btnSound" title="Shortcut: S">Sound: On</button>
+      <button type="button" id="btnFullscreen" title="Shortcut: F / Space">Fullscreen</button>
+    </footer>
+  </main>
+
+  <div class="final-countdown" id="finalOverlay">
+    <div class="final-number" id="finalNumber">10</div>
+  </div>
+
+  <div class="celebration" id="celebrationOverlay">
+    <div class="celebration-sub" id="celSub">Wishing you an extraordinary year!</div>
+    <div class="celebration-title" id="celTitle">Happy New Year!</div>
+    <div class="celebration-year" id="celebrationYear">2027</div>
+    <div class="celebration-wish" id="celWish">Health, peace, and prosperity</div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
