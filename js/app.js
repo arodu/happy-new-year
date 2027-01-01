@@ -49,6 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const btnCloseModal = document.getElementById('btnCloseModal');
     const btnFormat = document.getElementById('btnFormat');
     const btnShare = document.getElementById('btnShare');
+    const btnExitDemo = document.getElementById('btnExitDemo');
     const liveClockEl = document.getElementById('liveClock');
     const liveDateEl = document.getElementById('liveDate');
     const eyebrowTextEl = document.getElementById('eyebrowText');
@@ -274,6 +275,8 @@ document.addEventListener('DOMContentLoaded', () => {
       btnShare.title = t.share;
       btnDemo.textContent = isDemoActive ? t.demoStop : t.demoStart;
       btnDemo.title = `${t.shortcutPrefix}: T`;
+      btnExitDemo.textContent = t.demoStop;
+      btnExitDemo.title = `${t.shortcutPrefix}: T`;
       btnSound.textContent = sound.enabled ? t.soundOn : t.soundOff;
       btnSound.title = `${t.shortcutPrefix}: S`;
       btnFullscreen.textContent = t.fullscreen;
@@ -392,12 +395,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function toggleDemo() {
       const t = TRANSLATIONS[currentLang];
+      if (isModalOpen) closeModal();
       sound.ensureContext();
       if (isDemoActive) {
         isDemoActive = false;
         lastFinalSecond = null;
         btnDemo.textContent = t.demoStart;
         btnDemo.classList.remove('active');
+        btnExitDemo.hidden = true;
         exitCelebration();
         updateClockAndCountdown();
         return;
@@ -410,6 +415,7 @@ document.addEventListener('DOMContentLoaded', () => {
       demoEndMs = Date.now() + 10050;
       btnDemo.textContent = t.demoStop;
       btnDemo.classList.add('active');
+      btnExitDemo.hidden = false;
     }
 
     function updateClockAndCountdown() {
@@ -561,6 +567,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     btnShare.addEventListener('click', () => { handleShare(); showControls(); });
     btnDemo.addEventListener('click', toggleDemo);
+    btnExitDemo.addEventListener('click', toggleDemo);
     btnSound.addEventListener('click', toggleSound);
     btnFullscreen.addEventListener('click', toggleFullscreen);
 

@@ -346,6 +346,10 @@ body.kiosk-mode .controls {
   outline: none;
 }
 
+.controls button[hidden] {
+  display: none;
+}
+
 .controls button:hover,
 .controls button.active {
   background: var(--accent-bg);
